@@ -12,15 +12,44 @@ For title-readability improvements, preserve the approved background and graphic
 
 ## WordPress card cover
 
-As of the November 27, 2026 template update and user decision, new blog delivery requires one **1600 × 900 (16:9)** cover, named `article-topic_card.webp` (PNG/JPEG also supported). **Do not create a 1800 × 600 wide version by default.** Additional channel sizes are produced only when requested.
+As of November 28, 2026, create one approved **1600 × 900 (16:9) design**. Do not create a 1800 × 600 wide design by default. Automatically generate a separate **1600 × 900 title-bearing social card** for each new post. Additional channel sizes require a request. The article page omits the cover. Do not repeat it at the beginning of the body.
 
-Set this card attachment directly as WordPress `featured_media`, and configure the same approved image in Yoast social settings. Check the actual OG/X output separately: a correct listing card does not prove social settings were saved. The post page deliberately does not display a featured hero image. Do not insert the cover at the beginning of the body to compensate.
+### Active main-site compatibility contract
 
-The current listing helper uses a featured attachment whose filename contains `_card` directly. For new uploads, require the exact `_card` suffix before the extension. Use a collision-free name such as `article-topic-v2_card.webp` and read back the final media ID, filename, dimensions, and URL.
+The Olares OS page currently fetches tagged posts from WordPress and reads `jetpack_featured_media_url`. Its frontend **unconditionally appends `_card` before the extension**. Therefore a featured filename already ending in `_card` becomes `_card_card` and breaks the main-site image. This is a current integration constraint, not a permanent brand requirement.
 
-Legacy posts may keep a wide featured attachment and a separate card. For that legacy resolver only, the card must be a registered WordPress attachment in the same upload directory, with the same base filename and extension plus `_card`. Preserve existing assets and accepted historical missing-card exceptions. Do not bulk migrate or delete old images as part of a skill or new-post task.
+While that consumer remains active, upload two registered WordPress attachments using the **same 1600 × 900 artwork**:
 
-The brief no-text-cover experiment was reverted. Keep approved cover titles and official branding. There is no blanket rule to remove text or logos, shrink listing titles, or clamp excerpts to two lines. Inspect the 16:9 cover together with the actual listing title and excerpt at desktop and phone sizes, not just the full-size image. Editable source files and independently composed requested variants remain required.
+| Role | Example filename | Usage |
+| --- | --- | --- |
+| Base | `article-topic-v2.webp` | Set this attachment as `featured_media` |
+| Card | `article-topic-v2_card.webp` | Blog listing resolver and main-site recommendation image |
+
+Both files must have the same extension and upload directory, with exactly one `_card` suffix on the card. The base must not end in `_card`. No separate wide artwork is needed. These are compatibility copies of one design, not two design deliverables. Do not intentionally use `_card_card` aliases as the normal publishing workflow.
+
+1. Choose an unused, versioned base name. Upload **both** attachments before assigning the new featured image so the main site never requests a missing derivative.
+2. Read back the final URLs. WordPress may add `-1`, `-scaled`, or a date directory that breaks the pairing. Verify the exact derived URL rather than assuming the submitted filename survived. If pairing fails, use a fresh base name and complete both uploads before switching the post.
+3. Verify the actual `jetpack_featured_media_url` from the public post response. Append `_card` once to its filename, matching the live consumer. Fetch that exact URL and decode it as an image, checking 1600 × 900 dimensions. A 200 HTML fallback is not an image.
+4. Verify the live blog listing and, for a post displayed there, the OS recommendation area. Check loaded images (`naturalWidth > 0`) and visual appearance. If the post is not in the recommendation feed, verify the derived URL without adding `official-recommend` just to test it.
+5. A cache-busting URL does not prove the ordinary URL is fixed. Failed image requests may be cached by the CDN. Prefer a new complete filename pair before updating the post if stale missing-image responses persist. Avoid repeated duplicate uploads.
+
+Configure and verify OG/X metadata separately. New posts use a separately generated `article-topic-v2_social.webp` for OG/X sharing. It must display the approved article title prominently, plus the Olares logo, with restrained brand styling. Do not default OG/X to the minimal blog cover. Image-only replacements preserve existing social choices unless changing them is in scope. Featured media, listing images, and social images are separate references, so do not assume they must share one attachment ID.
+
+### If the main-site consumer is removed or fixed
+
+Once the recommendation component is actually removed, or it uses the returned image URL without blindly appending `_card`, single-card delivery can resume: upload `article-topic-v3_card.webp` and set it directly as featured media. A possible future removal is not evidence that the dependency has gone away. Verify the consuming implementation once when switching modes, record that change, and then stop creating compatibility base copies. Do not delete or migrate historical pairs incidentally.
+
+### Default automatic social card
+
+For application introduction social cards, use the approved Wise screenshot-led layout in `olares-blog-cover/references/app-social-approved.md`. Open the bundled approved PNG and use `scripts/compose_app_social.py`: full title above a large real interface crop, pale cool-gray background, Olares logo at upper right. Keep the title intact. The old title-only generator and the four icon-led pilot layouts were rejected and are not defaults. Release and image-model posts also have approved examples in `olares-blog-cover/references/release-model-social-approved.md`: representative feature UI for releases, real input/result pairs for image models. Comparison social cards use the subsequently approved full-title plus dual-logo composition in `olares-blog-cover/references/comparison-social-approved.md`, not test-result screenshots. Use restrained varied backgrounds instead of making every card pale blue. Other article types need a suitable direction. Design approval does not authorize live replacement. Render and inspect the screenshot and title before upload.
+
+The blog cover and social card have distinct jobs: the cover is a simple topic identifier, the social card carries the title when shared outside the site. Follow Tailscale only for clear information hierarchy and repeatable templating, not its colors or geometric patterns. Wire the social attachment into both OG and X settings and verify the actual output. Do not change main-site image pairing or featured media to attach the social card. Historical social images are changed only within an authorized update scope.
+
+### Current cover direction
+
+The November 27–28 approved pilot uses a minimal identifier instead of repeating the whole article title: Olares logo plus version number for releases, two official logos/names for comparisons, the official app logo/name for introductions, and model name/version for model posts. Relevant article screenshots or simple diagrams may be reused when useful. Use varied restrained backgrounds, avoiding uniform yellow/cream styling and Tailscale's signature geometry or brand colors. This supersedes the earlier full-title default for new covers, without authorizing changes to historical posts. Keep editable sources and inspect the cover beside the actual card title and excerpt.
+
+For release covers, the December 1 refinement in `olares-blog-cover/references/release-cover-approved.md` supersedes the version-only pilot: retain a clear version, add relevant real UI and restrained contextual background line art. It does not change the independent social-card direction.
 
 ## Inline images and captions
 

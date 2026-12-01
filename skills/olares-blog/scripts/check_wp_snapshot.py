@@ -24,7 +24,9 @@ def main():
     parser.add_argument("--media", required=True)
     parser.add_argument("--expected-status", choices=["draft", "pending", "publish", "future", "private"])
     parser.add_argument("--expected-author", type=int)
-    parser.add_argument("--legacy-pair", action="store_true", help="Validate an existing wide/card pair instead of the default card-only delivery")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--main-site-pair", action="store_true", help="Validate same-size base/card attachments for the active main-site suffix consumer")
+    modes.add_argument("--legacy-pair", action="store_true", help="Validate an existing wide/card pair instead of the default card-only delivery")
     parser.add_argument("--before")
     parser.add_argument("--images-only", action="store_true")
     args = parser.parse_args()
@@ -34,7 +36,8 @@ def main():
         post, media = load(args.post), load(args.media)
         before = load(args.before) if args.before else None
         card = media["card"]
-        header = media["header"] if args.legacy_pair else None
+        social = media.get("social", card)
+        header = media["header"] if args.legacy_pair else media["base"] if args.main_site_pair else None
         seo = post.get("yoast_head_json") or {}
         checks = []
 
@@ -47,6 +50,10 @@ def main():
         if args.expected_author is not None:
             check("expected author", post.get("author") == args.expected_author)
         assets = [("card", card, (1600, 900))]
+        if "social" in media:
+            assets.append(("social", social, (1600, 900)))
+        if args.main_site_pair:
+            assets.append(("base", header, (1600, 900)))
         if args.legacy_pair:
             assets.append(("header", header, (1800, 600)))
         for name, item, size in assets:
@@ -55,19 +62,21 @@ def main():
             check(name + " media ID", isinstance(item.get("id"), int) and item["id"] > 0)
             check(name + " source URL", urlsplit(item.get("source_url", "")).scheme in ("https", "http"))
         card_path = Path(image_url(card.get("source_url"))[2])
-        check("card suffix", card_path.stem.endswith("_card"))
-        if args.legacy_pair:
+        check("card suffix", card_path.stem.endswith("_card") and not card_path.stem.endswith("_card_card"))
+        if args.legacy_pair or args.main_site_pair:
             header_path = Path(image_url(header.get("source_url"))[2])
+            check("base has no card suffix", not header_path.stem.endswith("_card"))
+            check("paired origin", image_url(card.get("source_url"))[:2] == image_url(header.get("source_url"))[:2])
             check("paired filenames", card_path.stem == header_path.stem + "_card" and card_path.suffix == header_path.suffix and card_path.parent == header_path.parent)
-        check("featured image reference", post.get("featured_media") == (header if args.legacy_pair else card).get("id"))
+        check("featured image reference", post.get("featured_media") == (header if (args.legacy_pair or args.main_site_pair) else card).get("id"))
         for key in ("title", "description", "og_title", "og_description"):
             check("SEO " + key, isinstance(seo.get(key), str) and bool(seo[key].strip()))
         og_images = seo.get("og_image") or []
         first = og_images[0] if isinstance(og_images, list) and og_images else {}
-        check("primary OG card reference", image_url(first.get("url")) == image_url(card.get("source_url")))
+        check("primary OG social reference", image_url(first.get("url")) == image_url(social.get("source_url")))
         check("primary OG dimensions", (first.get("width"), first.get("height")) == (1600, 900))
         if seo.get("twitter_image"):
-            check("explicit X image reference", image_url(seo["twitter_image"]) == image_url(card.get("source_url")))
+            check("explicit X image reference", image_url(seo["twitter_image"]) == image_url(social.get("source_url")))
         if before:
             check("same target post", before.get("id") == post.get("id"))
         if args.images_only:

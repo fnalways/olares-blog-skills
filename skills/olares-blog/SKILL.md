@@ -42,7 +42,7 @@ Organize release posts around the release theme, explanations of changes, and th
 
 ## Current blog template
 
-For new WordPress posts, deliver one 1600 × 900 `_card` cover as both the featured attachment and the configured social image. No 1800 × 600 wide cover is required by default. The article page intentionally omits the cover. Use an explicit excerpt and semantic H2/H3 headings, letting the template handle typography and the table of contents. See the visual and WordPress references for delivery, legacy compatibility, and verification.
+For new WordPress posts, create a minimal 1600 × 900 blog cover and automatically generate a separate title-bearing 1600 × 900 `_social` card for OG/X. Do not use the minimal cover as the default social image. For application introductions, use the approved Wise screenshot-led social layout documented in `olares-blog-cover/references/app-social-approved.md`, not the rejected title-only or detached-icon templates. While the main-site recommendation consumer appends `_card`, upload a same-artwork base/card pair and set the unsuffixed base as featured media. Do not set `_card` directly as featured until that consumer is removed or fixed. Follow [the image contract](references/visuals.md) for exact naming and live verification. No 1800 × 600 wide cover is required by default. The article page intentionally omits the cover. Use an explicit excerpt and semantic H2/H3 headings, letting the template handle typography and the table of contents. See the visual and WordPress references for delivery, legacy compatibility, and verification.
 
 ## Collaboration and versions
 

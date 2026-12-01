@@ -26,7 +26,7 @@ The November 2026 layout supplies the global navigation, footer, shared newslett
 - Use H2/H3 headings and preserve meaningful existing anchors. The template generates a desktop table of contents and a collapsible mobile version when there is more than one eligible heading. Do not add a manual table of contents to new posts or mass-delete legacy ones.
 - Keep inline screenshots, diagrams, captions, semantic tables, and code. Check mobile table/code scrolling and readable images instead of adding per-post CSS or screenshotting tables.
 - Check the author, category, and relevant profile information because archives and article pages display them. The article date is the original publication date. Do not change it for a cosmetic update or treat administrative modification time as a substantive update date.
-- The blog home has one featured article, categories/search, then regular posts in descending publication order. WordPress native `sticky` controls the featured selection, with the latest published sticky winning. Set sticky only when explicitly selected for this role, and otherwise preserve an existing post's sticky state. New regular posts are not sticky by default. Search retains its own relevance ordering.
+- The blog home shows one featured article beside the latest four non-featured articles, followed by category links/search and a two-column chronological listing with 10 posts per page. The full listing includes the top articles again. Listing cards show cover, category badge/date, title, excerpt, and author name without a profile picture. Category badge colors differ. Author pictures can remain on article pages. WordPress native `sticky` controls the featured selection, with the latest published sticky winning. Set sticky only when explicitly selected for this role, and otherwise preserve an existing post's sticky state. New regular posts are not sticky by default. Search retains its own relevance ordering.
 - Blog `sticky` and the `official-recommend` tag are separate settings. The tag decision rule below remains in force and does not authorize changing sticky.
 
 After publication, inspect the listing card with its title/excerpt, article title area without a cover, generated heading anchors/TOC when applicable, and desktop/mobile body. Check relevant category/author/search views when changing their metadata. Layout inspection does not authorize editing the global template.
@@ -81,8 +81,8 @@ Before editing, save a recoverable snapshot of the target post and necessary med
 For image synchronization:
 
 1. Export the approved 1600 × 900 card and verify its appearance and dimensions. A wide image is not required.
-2. Choose a collision-free filename such as `topic-v2_card.webp`. Check the final URL and filename after uploading.
-3. Set the card attachment directly as the post's featured image and configure it as the Yoast social image. Verify the rendered listing and social metadata separately. Legacy pairs may remain unchanged when outside the requested image scope.
+2. Follow the active [image naming contract](visuals.md): while the main-site consumer appends `_card`, upload `topic-v2.webp` and `topic-v2_card.webp`, both with the same 1600 × 900 artwork. Verify both exact URLs before assigning featured media.
+3. Set the unsuffixed base as featured media in compatibility mode. Single-card featured media is allowed only after the consumer is removed or fixed. For new posts, automatically generate and configure a separate title-bearing `_social` attachment in OG/X fields. For existing posts, replace social images only within the requested scope. Verify the actual social output separately. Check the derived main-site URL as well as the blog listing. Preserve historical media for rollback.
 4. Save without changing fields outside the image scope. Update an independent old X image if one exists.
 5. Read the remote post again and compare the body, title, slug, author, categories, tags, SEO copy, and status. Investigate unexpected changes before attempting recovery. Do not overwrite concurrent user edits with an old full-post rollback.
 
@@ -100,7 +100,7 @@ Before executing, check the current body, author, categories/tags including the 
 
 ## Remote verification and recovery
 
-Read the target again after every write instead of relying only on the write response. Verify status, author and taxonomy, complete body content, Yoast FAQ block/schema when applicable, actual media dimensions/URLs, the `_card` suffix, and matching featured/OG image references. If readback fails, do not claim completion or retry writes indefinitely.
+Read the target again after every write instead of relying only on the write response. Verify status, author and taxonomy, complete body content, Yoast FAQ block/schema when applicable, actual media dimensions/URLs, the active base/card naming relationship, and the independently configured featured/OG image references. If readback fails, do not claim completion or retry writes indefinitely.
 
 Use the skill's read-only local checker for saved API JSON:
 
@@ -110,6 +110,6 @@ python3 <skill-dir>/scripts/check_wp_snapshot.py post.json \
   --before previous-post.json --images-only
 ```
 
-`post.json` is a WordPress post object fetched in edit context. `cover-media.json` contains `card`, with `id`, `source_url`, and `media_details.width/height`. The default check expects that card as `featured_media`. For an existing legacy pair only, supply both `header` and `card` and pass `--legacy-pair`. This compatibility mode does not require a wide image for new delivery. The checker does not access the network or write to WordPress and does not replace visual inspection. Use `--expected-author` to check a specified author ID.
+`post.json` is a WordPress post object fetched in edit context. `cover-media.json` contains `card`, with `id`, `source_url`, and `media_details.width/height`. Supply a separate `social` media object for the default title-bearing sharing card. The checker uses it for OG/X validation. Omit `social` only when intentionally verifying a historical cover-as-social setup. The default check expects `card` as `featured_media`. While the main-site consumer is active, supply `base` and `card`, both 1600 × 900, and pass `--main-site-pair`. The checker validates the exact paired URLs and rejects a suffixed base. For historical 1800 × 600 / 1600 × 900 pairs only, supply `header` and `card` with `--legacy-pair`. The default card-only mode is for a removed/fixed consumer. No mode replaces verification of the public `jetpack_featured_media_url` and the actual derived image URL. The checker does not access the network or write to WordPress and does not replace visual inspection. Use `--expected-author` to check a specified author ID.
 
 Deliver a brief report with the edit/preview/production link, actual status, and changes made. For browser updates, save and show evidence screenshots as required by the tool instructions. A successful upload is not publication, and synchronized source files do not prove that frontend caches have refreshed.
