@@ -4,7 +4,9 @@ Read the available `olares-blog-cover` skill for new designs or substantial desi
 
 ## Source files and edit scope
 
-The user wants editable Figma/SVG files. Prefer existing native layers or native SVG, keep text as text, and use official vector logos. Do not deliver a single generated raster image as the final design. When the user requests or accepts a raster illustration, retain editable titles, branding, and source files, and identify the parts that remain bitmaps.
+The user wants editable Figma/SVG files. Prefer existing native layers or native SVG, keep text as text, and use official vector logos. For new production, retain separate titles, branding, backgrounds and color fields where possible. If the user explicitly selects an existing raster card for publication, preserve and publish that approved artwork within scope, and state its actual format. Do not label an embedded bitmap or an older unrelated SVG as its editable source. Rebuilding editable layers is a separate production step and must preserve the approved appearance.
+
+For color, copy or small layout adjustments, edit the corresponding native layers when available instead of regenerating the entire image. Track approval separately for title, composition, background, palette and publication. Reuse layout relationships across a series, not the same decorative motifs regardless of topic.
 
 When referencing a style, extract visual characteristics such as palette, whitespace, font weight, and connector treatment. Do not mechanically copy green status dots, corner labels, product names, or panel layouts from the reference.
 
@@ -33,7 +35,7 @@ Both files must have the same extension and upload directory, with exactly one `
 4. Verify the live blog listing and, for a post displayed there, the OS recommendation area. Check loaded images (`naturalWidth > 0`) and visual appearance. If the post is not in the recommendation feed, verify the derived URL without adding `official-recommend` just to test it.
 5. A cache-busting URL does not prove the ordinary URL is fixed. Failed image requests may be cached by the CDN. Prefer a new complete filename pair before updating the post if stale missing-image responses persist. Avoid repeated duplicate uploads.
 
-Configure and verify OG/X metadata separately. New posts use a separately generated `article-topic-v2_social.webp` for OG/X sharing. It must display the approved article title prominently, plus the Olares logo, with restrained brand styling. Do not default OG/X to the minimal blog cover. Image-only replacements preserve existing social choices unless changing them is in scope. Featured media, listing images, and social images are separate references, so do not assume they must share one attachment ID.
+Configure and verify OG/X metadata separately. New posts use a separately generated `article-topic-v2_social.webp` for OG/X sharing. It must display the approved sharing title prominently, plus the Olares logo, with restrained brand styling. The sharing title can differ from the H1 or SEO title when approved. Do not default OG/X to the minimal blog cover. Image-only replacements preserve existing social choices unless changing them is in scope. Featured media, listing images, and social images are separate references, so do not assume they must share one attachment ID.
 
 ### If the main-site consumer is removed or fixed
 
@@ -41,7 +43,9 @@ Once the recommendation component is actually removed, or it uses the returned i
 
 ### Default automatic social card
 
-For application introduction social cards, use the approved Wise screenshot-led layout in `olares-blog-cover/references/app-social-approved.md`. Open the bundled approved PNG and use `scripts/compose_app_social.py`: full title above a large real interface crop, pale cool-gray background, Olares logo at upper right. Keep the title intact. The old title-only generator and the four icon-led pilot layouts were rejected and are not defaults. Release and image-model posts also have approved examples in `olares-blog-cover/references/release-model-social-approved.md`: representative feature UI for releases, real input/result pairs for image models. Comparison social cards use the subsequently approved full-title plus dual-logo composition in `olares-blog-cover/references/comparison-social-approved.md`, not test-result screenshots. Use restrained varied backgrounds instead of making every card pale blue. Other article types need a suitable direction. Design approval does not authorize live replacement. Render and inspect the screenshot and title before upload.
+For application introduction social cards, use the approved Wise screenshot-led layout in `olares-blog-cover/references/app-social-approved.md`. Open the bundled approved PNG and use `scripts/compose_app_social.py`: full title above a large real interface crop, pale cool-gray background, Olares logo at upper right. Keep the title intact. The old title-only generator and the four icon-led pilot layouts were rejected and are not defaults. Release and image-model posts also have approved examples in `olares-blog-cover/references/release-model-social-approved.md`: representative feature UI for releases, real input/result pairs for image models.
+
+For comparison social cards, read and open the [2026-12-07 approved, published examples](../../olares-blog-cover/references/comparison-social-approved.md). They use an approved sharing title, the Olares wordmark and topic-specific composition, without application logos. The terminal-input, musical-staff and memory-highlight cards are distinct examples, not interchangeable backgrounds. The November dual-logo social layout is historical. Keep application logos available for comparison blog covers. Use varied appropriate palettes rather than making every card pale blue or warm ivory. Other article types retain their own references. Design approval does not authorize live replacement. Inspect the actual image at full and thumbnail sizes before upload.
 
 The blog cover and social card have distinct jobs: the cover is a simple topic identifier, the social card carries the title when shared outside the site. Follow Tailscale only for clear information hierarchy and repeatable templating, not its colors or geometric patterns. Wire the social attachment into both OG and X settings and verify the actual output. Do not change main-site image pairing or featured media to attach the social card. Historical social images are changed only within an authorized update scope.
 
@@ -70,7 +74,7 @@ For PNG interface screenshots, prefer Google's `cwebp` CLI (libwebp) to produce 
 cwebp -lossless -z 9 -exact "input.png" -o "output.webp"
 ```
 
-`-exact` preserves RGB values in transparent pixels as well. Use the installed `cwebp` from PATH. Decode the input and output with Pillow, convert both to RGBA, and compare dimensions and pixel bytes:
+`-exact` preserves RGB values in transparent pixels as well. Use the installed `cwebp` from PATH; Decode the input and output with Pillow, convert both to RGBA, and compare dimensions and pixel bytes:
 
 ```python
 from PIL import Image

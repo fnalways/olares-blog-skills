@@ -46,6 +46,8 @@ For new WordPress posts, create a minimal 1600 × 900 blog cover and automatical
 
 ## Collaboration and versions
 
+For comparison social cards, use the [2026-12-07 approved examples](../olares-blog-cover/references/comparison-social-approved.md) through the visual reference. The current direction preserves the Olares wordmark, omits application logos and uses an approved sharing headline. Reuse typography and layout relationships, while choosing topic-specific background treatment. The older dual-logo social cards remain historical references.
+
 - Preserve approved wording and versions. A whole-article review does not authorize replacing an approved hook. For a requested rollback, find the historical draft. If unavailable, say so rather than presenting a reconstruction as the original.
 - Keep a delivery record proportional to the task: source location/revision, local draft, Figma file and nodes, WordPress post ID, media IDs/URLs, target status, author and taxonomy, SEO values, and verification results. Update existing records rather than creating a full template for a small edit.
 - Compare versions across platforms before syncing. Do not overwrite newer WordPress or Feishu edits with an older local copy.

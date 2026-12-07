@@ -6,7 +6,7 @@ Three agent skills for producing Olares blog posts and covers, maintained by [fn
 | --- | --- |
 | `olares-blog-writer` | Choosing the article type, structuring and drafting posts from type templates and reference samples, and shared rules against shallow or AI-sounding copy |
 | `olares-blog` | Writing and editing, release posts, WordPress formatting, Yoast SEO, media handling, draft synchronization, and authorized publication |
-| `olares-blog-cover` | Cover art direction, editable SVG composition, and a reusable comparison series in wide, landscape, and square formats |
+| `olares-blog-cover` | Cover art direction, layered SVG composition, and approved comparison cover and social-image examples |
 
 ## Install with npx skills (recommended)
 
@@ -57,7 +57,7 @@ Use $olares-blog to format this approved draft in WordPress and configure Yoast.
 Keep it as a draft.
 
 Use $olares-blog-cover to design an editable cover for this article.
-Deliver a 1600×900 _card cover for the blog listing and social sharing.
+Deliver a 1600×900 cover with the required base/_card pair and a separate _social sharing image.
 ```
 
 The skills describe a workflow; they do not supply WordPress, Figma, or image-generation access. Configure the relevant connectors or credentials in your own environment. Never commit credential files. Python 3 is needed for the bundled helper scripts. Screenshot compression additionally uses `cwebp` and Pillow. A renderer such as Sharp is needed when exporting SVG to PNG. These tools are not installed automatically.
@@ -69,9 +69,10 @@ The skills describe a workflow; they do not supply WordPress, Figma, or image-ge
 - Article prose: no English or Chinese semicolons. Preserve required code syntax and exact quotations.
 - Article-body page links: new tab with `noopener`; same-page anchors and mail/phone links retain normal behavior.
 - Screenshots: lossless WebP when smaller, with decoded pixel verification.
-- Blog cover: one **1600×900** `_card` image, used as the featured attachment and configured social image. No wide cover is required by default. Article pages omit the hero cover. Legacy wide/card pairs remain supported.
+- Blog cover: **1600×900**. While the main-site consumer appends `_card`, upload identical base and `_card` files and set the base attachment as featured. Configure a separate `_social` image for OG/X. No wide cover is required by default. Article pages omit the hero cover.
 - Article layout: explicit excerpts, semantic H2/H3 headings, and template-generated navigation and table of contents. Blog featured selection uses native sticky posts, separately from the `official-recommend` tag.
-- Comparison series: when three sizes are requested, use **1800×600**, **1600×900**, and **1200×1200**, with separate compositions. The cover skill includes reusable backgrounds, official-logo examples, and a configurable SVG builder.
+- Comparison series: covers use official application marks and short names; social images use the Olares wordmark, an approved sharing headline and a composition suited to the topic. The [approved examples](skills/olares-blog-cover/references/comparison-social-approved.md) include terminal, music-staff and memory-highlight designs. Older dual-logo social layouts and three-size builders remain historical references.
+- Brand fidelity and selection: composite official logo assets separately, bind selections to stable candidate IDs and files, and preserve the selected artwork during local fixes. Technical checks and internal review do not imply user approval.
 - Preserve approved wording and publication status. Publish or schedule only when requested.
 
 These are authoring defaults, not global WordPress settings. Existing site themes and plugins remain under the site's control.
@@ -80,7 +81,7 @@ These are authoring defaults, not global WordPress settings. Existing site theme
 
 This distribution removes machine-specific paths and private Figma URLs. It preserves the written design observations and editorial preferences, and includes comparison template backgrounds and a review preview for reuse. Historical examples are not current product specifications. Read the current project's brand guidelines and verify product claims against official sources. No credentials or unpublished article drafts are included.
 
-The two skills can be used without the author's private SEO workspace. Additional writing/design skills are optional when available. The included Olares logo is a brand asset subject to its owner's rights; see [NOTICE](NOTICE).
+The three skills can be used without the author's private SEO workspace. Additional writing/design skills are optional when available. The included Olares logo is a brand asset subject to its owner's rights; see [NOTICE](NOTICE).
 
 ## Development and releases
 

@@ -1,6 +1,6 @@
 # Comparison 系列封面
 
-> 历史系列参考。2026-11-27–28 的新博客封面默认采用简洁的双官方 Logo/名称对比，不重复全文标题。仅在用户要求沿用本系列或制作对应 social card 时应用以下模板。
+> 历史系列参考。仅在用户明确要求沿用此旧系列时应用以下模板。当前对比头图参见 SKILL.md 的 Comparison 系列，社交图参见 [2026-12-07 认可样例](comparison-social-approved.md)。下面的双卡片、三尺寸和素材要求不自动适用于新社交图。
 
 2026-11-24 用户认可双产品卡片方向，要求固定 comparison 博客的风格，并将 Goose / Codex CLI 和 YuE2 Studio / Music Studio 各适配三个尺寸。本规范仅用于两款应用、工具或服务的 comparison 封面，不替代教程、发布、活动等其他文章的视觉选择。
 

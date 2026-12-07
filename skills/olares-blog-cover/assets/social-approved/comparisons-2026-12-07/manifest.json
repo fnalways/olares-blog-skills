@@ -1,0 +1,46 @@
+[
+  {
+    "post_id": 5586,
+    "article_url": "https://www.olares.com/blog/goose-vs-codex-cli/",
+    "social_media_id": 5834,
+    "social_url": "https://www.olares.com/blog/wp-content/uploads/2026/12/goose-codex-terminal-warm-20261207_social.webp",
+    "approved_on": "2026-12-07",
+    "status": "approved_and_live",
+    "preview": "goose-codex-terminal-warm-20261207_social.png",
+    "production": "goose-codex-terminal-warm-20261207_social.webp",
+    "width": 1600,
+    "height": 900,
+    "format_note": "Raster reference. No matching editable SVG or Figma source. Historical SVGs do not represent this design.",
+    "production_sha256": "fe68caa9174c6cc461cf24828730ffff897bc758bfc8194e4c9fe7a88c6cb90a"
+  },
+  {
+    "post_id": 5592,
+    "article_url": "https://www.olares.com/blog/yue2-studio-vs-music-studio/",
+    "social_media_id": 5835,
+    "social_url": "https://www.olares.com/blog/wp-content/uploads/2026/12/yue2-music-staff-20261207_social.webp",
+    "approved_on": "2026-12-07",
+    "status": "approved_and_live",
+    "preview": "yue2-music-staff-20261207_social.png",
+    "production": "yue2-music-staff-20261207_social.webp",
+    "width": 1600,
+    "height": 900,
+    "format_note": "Raster reference. No matching editable SVG or Figma source. Historical SVGs do not represent this design.",
+    "production_sha256": "cef43ce9ef5b6c7e11b8205b17aacfb3da92dba7ea6971bf6337e330409c6802"
+  },
+  {
+    "sample_id": "MEMORY-HIGHLIGHT-20261207",
+    "post_id": 5691,
+    "article_url": "https://www.olares.com/blog/agent-memory-mempalace-vs-hindsight/",
+    "social_media_id": 5839,
+    "social_url": "https://www.olares.com/blog/wp-content/uploads/2026/12/mempalace-hindsight-highlight-20261207_social.webp",
+    "approved_on": "2026-12-07",
+    "status": "approved_and_live",
+    "preview": "mempalace-hindsight-highlight-20261207_social.png",
+    "production": "mempalace-hindsight-highlight-20261207_social.webp",
+    "composition_source": "mempalace-hindsight-highlight-20261207_social.svg",
+    "width": 1600,
+    "height": 900,
+    "format_note": "Raster artwork with separately composited official SVG wordmark and logo-region cleanup. Other text and graphics remain raster.",
+    "production_sha256": "3b75f6de257867114e5de85b5f08e51e5c9d4c6d9c439100d7863582b18b5034"
+  }
+]
