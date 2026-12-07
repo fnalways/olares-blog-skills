@@ -90,6 +90,10 @@
 
 本次不希望 24GB 成为焦点、不使用真实主机，以及不再沿用此前 Hugging Face / Ollama 的纸张叠层风格，属于本轮明确反馈，不推广为对所有博客的禁令。Home Assistant 参考来自用户提供的图片，不是 Olares 官网历史样本。
 
+## 2026-12-04：MiniMax H3 头图迭代
+
+现有素材复用、图片蒙版、流程图与 Olares O 背景的反馈，见 [MiniMax H3 迭代经验与样图](minimax-h3-cover-directions.md)。记录于 2026-12-07，区分社交图已认可、概念曾被选中和头图试稿尚未最终认可。
+
 ## 品牌资产来源
 
 `assets/olares-logo-black.svg` 来自官方 BrandKit 的 `SVG/Standard/logo_black.svg`，原始 viewBox 为 `0 0 1000 236`。保留原始路径和比例。此资产是 Logo，不是历史头图参考。
